@@ -15,12 +15,18 @@ const { authenticate } = require("./middleware/auth");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const frontendOrigins = (
+  process.env.FRONTEND_URL || "https://taskora.joyswarnakar.co.in"
+)
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 // Security middleware
 app.use(helmet());
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "https://taskora.joyswarnakar.co.in" || "http://localhost:5173",
+    origin: [...frontendOrigins, /^http:\/\/localhost:\d+$/],
     credentials: true,
   })
 );
