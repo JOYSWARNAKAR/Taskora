@@ -10,7 +10,7 @@ function Home() {
           <span className="home-badge">Simple &amp; focused</span>
           <h1>Organize your work, one task at a time</h1>
           <p>
-            Task Manager helps you capture what matters, stay on track, and
+            Taskora helps you capture what matters, stay on track, and
             finish what you start — without the clutter.
           </p>
           <div className="home-actions">
@@ -26,7 +26,7 @@ function Home() {
         <div className="home-visual">
           <img
             src={heroImage}
-            alt="Task Manager illustration showing a checklist and task board"
+            alt="Taskora illustration showing a checklist and task board"
             className="home-image"
           />
         </div>

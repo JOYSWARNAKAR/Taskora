@@ -18,7 +18,7 @@ const Header = () => {
     <header className="header">
       <div className="header-content">
         <Link to="/" className="logo">
-          <h1>Task Manager</h1>
+          <h1>Taskora</h1>
         </Link>
         <nav className="nav">
           {user ? (

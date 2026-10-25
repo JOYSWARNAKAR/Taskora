@@ -51,7 +51,7 @@ function Docs() {
       <div className="docs-inner">
         <div className="docs-header">
           
-          <h1>How to use Task Manager</h1>
+          <h1>How to use Taskora</h1>
           <p>
             A quick walkthrough of everything you need to register, manage tasks,
             and stay organized.
