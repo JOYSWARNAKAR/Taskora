@@ -1,4 +1,4 @@
-# Full-Stack Task Management App
+# Taskora
 
 A comprehensive task management application built with the MERN stack. Organize, track, and manage your tasks efficiently with user authentication, priority levels, and status tracking.
 
