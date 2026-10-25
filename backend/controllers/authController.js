@@ -16,10 +16,9 @@ exports.register = async (req, res) => {
 
     // Create new user
     const user = new User({ name, email, password });
+    const token = generateToken({ id: user._id });
     await user.save();
 
-    // Generate token
-    const token = generateToken({ id: user._id });
     res.status(201).json({
       message: "User registered successfully",
       token,
@@ -31,6 +30,11 @@ exports.register = async (req, res) => {
     });
   } catch (error) {
     console.error("Registration error:", error);
+    if (error.code === "JWT_SECRET_MISSING") {
+      return res
+        .status(503)
+        .json({ message: "Authentication is not configured on the server" });
+    }
     res.status(500).json({ message: "Server error during registration" });
   }
 };
@@ -56,12 +60,11 @@ exports.login = async (req, res) => {
       return res.status(400).json({ message: "Invalid email or password" });
     }
 
+    const token = generateToken({ id: user._id });
+
     // Update last login
     user.lastLogin = new Date();
     await user.save();
-
-    // Generate token
-    const token = generateToken({id:user._id});
 
     res.json({
       message: "Login successful",
@@ -74,6 +77,11 @@ exports.login = async (req, res) => {
     });
   } catch (error) {
     console.error("Login error:", error);
+    if (error.code === "JWT_SECRET_MISSING") {
+      return res
+        .status(503)
+        .json({ message: "Authentication is not configured on the server" });
+    }
     res.status(500).json({ message: "Server error during login" });
   }
 };
