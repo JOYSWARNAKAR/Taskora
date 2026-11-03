@@ -4,9 +4,9 @@ const cors = require("cors");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 require("dotenv").config();
+const { clerkMiddleware } = require("@clerk/express");
 
 // Import routes
-const authRoutes = require("./routes/auth");
 const taskRoutes = require("./routes/tasks");
 
 // Import middleware
@@ -46,8 +46,7 @@ app.use(express.urlencoded({ extended: true }));
 connectDB();
 
 // Routes
-app.use("/api/auth", authRoutes);
-app.use("/api/tasks", authenticate, taskRoutes);
+app.use("/api/tasks", clerkMiddleware(), authenticate, taskRoutes);
 
 // Health check endpoint
 app.get("/api/health", (req, res) => {

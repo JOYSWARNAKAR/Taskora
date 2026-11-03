@@ -123,6 +123,17 @@
   min-width: 0;
 }
 
+.sidebar-profile .cl-rootBox {
+  flex: 0 0 auto;
+}
+
+.sidebar-profile .profile-copy strong,
+.sidebar-profile .profile-copy span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .profile-avatar {
   width: 34px;
   height: 34px;

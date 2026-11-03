@@ -15,7 +15,7 @@ dist-ssr
 # dotenv environment variables file
 # .env
 .env.test
-.env.production
+# .env.production
 
 # Editor directories and files
 .vscode/*

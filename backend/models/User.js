@@ -2,43 +2,44 @@ const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 
 const userSchema = new mongoose.Schema(
-  {  // joy
-    name:{
-      type:String,
-      require:[true,"Name is Required"],
+  {
+    name: {
+      type: String,
+      required: [true, "Name is required"],
       trim: true,
       maxlength: [50, "Name cannot exceed 50 characters"],
     },
-    email:{
+    email: {
       type: String,
       required: [true, "Email is required"],
       unique: true,
       lowercase: true,
       trim: true,
-      match: [
-        /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
-        "Please enter a valid email",
-      ],
+      match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Please enter a valid email"],
     },
-    password:{
+    clerkId: {
       type: String,
-      required: [true, "Password is required"],
+      unique: true,
+      sparse: true,
+    },
+    password: {
+      type: String,
+      default: null,
       minlength: [6, "Password must be at least 6 characters"],
       select: false,
     },
-    avatar:{
+    avatar: {
       type: String,
       default: null,
     },
-    isActive:{
+    isActive: {
       type: Boolean,
       default: true,
     },
-    lastLogin:{
+    lastLogin: {
       type: Date,
       default: null,
     },
-
   },
   {
     timestamps: true,
@@ -47,7 +48,7 @@ const userSchema = new mongoose.Schema(
 
 // Hash password before saving
 userSchema.pre("save", async function (next) {
-  if (!this.isModified("password")) return next();
+  if (!this.isModified("password") || !this.password) return next();
 
   try {
     const salt = await bcrypt.genSalt(12);
@@ -60,7 +61,8 @@ userSchema.pre("save", async function (next) {
 
 // Compare password method
 userSchema.methods.comparePassword = async function (candidatePassword) {
-  return await bcrypt.compare(candidatePassword, this.password);
+  if (!this.password) return false;
+  return bcrypt.compare(candidatePassword, this.password);
 };
 
 // Remove password from JSON output

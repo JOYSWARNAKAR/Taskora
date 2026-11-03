@@ -52,7 +52,7 @@ const ValidateTask = [
     .isIn(["low", "medium", "high"])
     .withMessage("Priority must be low, medium, or high"),
   body("dueDate")
-    .optional()
+    .optional({ values: "null" })
     .isISO8601()
     .withMessage("Due date must be a valid date"),
   handleValidationErrors,

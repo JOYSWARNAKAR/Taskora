@@ -22,7 +22,7 @@ export const VALIDATION_RULES = {
     requireSpecialChar: false
   },
   taskTitle: {
-    minLength: 1,
+    minLength: 3,
     maxLength: 100
   }
 };

@@ -32,7 +32,10 @@ function TaskForm({ task, onSubmit, onCancel }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSubmit(formData);
+    onSubmit({
+      ...formData,
+      dueDate: formData.dueDate || null,
+    });
   };
 
   return (
@@ -61,6 +64,7 @@ function TaskForm({ task, onSubmit, onCancel }) {
               onChange={handleChange}
               placeholder="What needs to get done?"
               required
+              minLength={3}
               maxLength={100}
               autoFocus
             />
@@ -134,4 +138,3 @@ function TaskForm({ task, onSubmit, onCancel }) {
 }
 
 export default TaskForm;
-

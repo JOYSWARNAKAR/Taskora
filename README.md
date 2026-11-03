@@ -6,7 +6,7 @@ A comprehensive task management application built with the MERN stack. Organize,
 
 ## 🌟 Features
 
-- **User Authentication**: Secure login and registration with JWT tokens
+- **User Authentication**: Clerk-managed email/password, email verification, Google sign-in, and password recovery
 - **Task Management**: Create, read, update, and delete tasks
 - **Task Status Tracking**: Mark tasks as pending, in progress, or completed
 - **Priority Levels**: Assign low, medium, or high priority to tasks
@@ -25,8 +25,7 @@ A comprehensive task management application built with the MERN stack. Organize,
 - **Express** - Web application framework
 - **MongoDB** - NoSQL database
 - **Mongoose** - MongoDB object modeling
-- **JWT** - JSON Web Tokens for authentication
-- **bcryptjs** - Password hashing
+- **Clerk** - Hosted authentication, sessions, and profile management
 - **Helmet** - Security headers
 - **express-rate-limit** - Rate limiting middleware
 - **express-validator** - Input validation
@@ -44,7 +43,7 @@ A comprehensive task management application built with the MERN stack. Organize,
 
 Before you begin, ensure you have the following installed:
 
-- **Node.js** (v14 or higher)
+- **Node.js** (v20.19 or higher)
 - **npm** or **yarn** package manager
 - **MongoDB** (local installation or MongoDB Atlas cloud account)
 
@@ -67,8 +66,8 @@ cd backend
 # Install dependencies
 npm install
 
-# Create a .env file
-cp .env.example .env  # (if available, otherwise create manually)
+# Create a backend .env file from the example
+cp .env.sample .env
 ```
 
 ### 3. Frontend Setup
@@ -78,6 +77,9 @@ cd ../frontend
 
 # Install dependencies
 npm install
+
+# Create a frontend .env file from the example
+cp .env.example .env
 ```
 
 ---
@@ -86,32 +88,46 @@ npm install
 
 ### Backend (.env)
 
-Create a `.env` file in the `backend` directory with the following variables:
+Create `backend/.env` with:
 
 ```env
 PORT=5000
 MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/task_management_db
-JWT_SECRET=your_jwt_secret_key_here
-JWT_EXPIRE=7d
 NODE_ENV=development
+FRONTEND_URL=http://localhost:5173
+CLERK_PUBLISHABLE_KEY=pk_test_...
+CLERK_SECRET_KEY=sk_test_...
 ```
 
 **Configuration Details:**
 - `PORT`: Server port (default: 5000)
 - `MONGODB_URI`: MongoDB connection string (use MongoDB Atlas for cloud or local MongoDB)
-- `JWT_SECRET`: Secret key for signing JWT tokens (use a strong, random string)
-- `JWT_EXPIRE`: Token expiration time (e.g., 7d for 7 days)
 - `NODE_ENV`: Environment mode (development or production)
+- `FRONTEND_URL`: Allowed frontend origin (use your production domain in deployment)
+- `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`: Clerk API keys; keep the secret key on the server only
 
-### Frontend (.env or vite configuration)
+### Frontend (`frontend/.env`)
 
-The frontend uses the API base URL from `src/utils/constants.jsx`:
+Set these Vite variables:
 
-```javascript
-export const API_BASE_URL = 'https://fullstact-taskmanagementapp.onrender.com';
+```env
+VITE_CLERK_PUBLISHABLE_KEY=pk_test_...
+VITE_API_URL=http://localhost:5000
+VITE_TERMS_URL=https://taskora.joyswarnakar.co.in/terms
+VITE_PRIVACY_URL=https://taskora.joyswarnakar.co.in/privacy
 ```
 
-Update this URL to match your backend server address during development.
+`VITE_API_URL` is used by the Vite development proxy and production frontend. Use your deployed API URL for production. The publishable key is intended for browser use; never put the Clerk secret key in a `VITE_` variable.
+
+### Clerk Dashboard
+
+1. Create or select the Taskora Clerk application and copy its publishable and secret keys into the corresponding environment files.
+2. In **User & authentication**, enable email/password sign-up and require email verification. Clerk's prebuilt forms provide email verification and password reset.
+3. In **SSO connections**, enable Google and complete Google's OAuth consent screen and credentials. Google sign-in appears in the UI when the connection is enabled.
+4. Add `http://localhost:5173` and `https://taskora.joyswarnakar.co.in` to the application's allowed origins/redirect settings. Set the production frontend and API origins for the production Clerk instance.
+5. Configure `VITE_TERMS_URL` and `VITE_PRIVACY_URL` to the published Taskora legal pages before launch.
+
+No webhook is required: the API verifies Clerk sessions and synchronizes a verified Clerk identity to the existing MongoDB user record on its first authenticated request. Existing task records stay attached to that record. Existing users should sign up/verify with the same email address to link their records; their existing bcrypt passwords are not imported, so they will set a password through Clerk or use Google.
 
 ---
 
@@ -160,14 +176,14 @@ fullstact-taskmanagementapp/
 │   │   ├── authController.js      # Authentication logic
 │   │   └── taskController.js      # Task CRUD operations
 │   ├── middleware/
-│   │   ├── auth.js                # JWT authentication middleware
+│   │   ├── auth.js                # Clerk session verification and user linking
 │   │   ├── errorHandler.js        # Error handling middleware
 │   │   └── validation.js          # Input validation middleware
 │   ├── models/
 │   │   ├── User.js                # User schema
 │   │   └── Task.js                # Task schema
 │   ├── routes/
-│   │   ├── auth.js                # Authentication endpoints
+│   │   ├── auth.js                # Legacy auth endpoints (not mounted)
 │   │   ├── tasks.js               # Task management endpoints
 │   │   └── users.js               # User endpoints
 │   ├── utils/
@@ -176,7 +192,7 @@ fullstact-taskmanagementapp/
 │   │   └── seed.js                # Database seeding script
 │   ├── server.js                  # Express app configuration
 │   ├── package.json               # Backend dependencies
-│   └── .env                       # Environment variables
+│   └── .env                       # Local environment variables (not committed)
 │
 ├── frontend/
 │   ├── src/
@@ -186,10 +202,9 @@ fullstact-taskmanagementapp/
 │   │   │   ├── Layout/            # Header, Footer, Layout
 │   │   │   └── Tasks/             # Task-related components
 │   │   ├── contexts/
-│   │   │   └── AuthContext.jsx    # Authentication context
+│   │   │   └── useAuth.js         # Clerk session and user adapter
 │   │   ├── services/
-│   │   │   ├── api.jsx            # API client
-│   │   │   ├── authService.jsx    # Auth API calls
+│   │   │   ├── api.jsx            # Clerk-authenticated API client
 │   │   │   └── taskService.jsx    # Task API calls
 │   │   ├── utils/
 │   │   │   └── constants.jsx      # App constants
@@ -208,30 +223,19 @@ fullstact-taskmanagementapp/
 
 ## 🔌 API Endpoints
 
-### Authentication Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/auth/register` | Register a new user |
-| POST | `/api/auth/login` | User login |
-| POST | `/api/auth/logout` | User logout |
-
 ### Task Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/tasks` | Get all tasks for the user |
-| POST | `/api/tasks` | Create a new task |
-| GET | `/api/tasks/:id` | Get a specific task |
-| PUT | `/api/tasks/:id` | Update a task |
-| DELETE | `/api/tasks/:id` | Delete a task |
+| GET | `/api/tasks` | Get the authenticated user's tasks |
+| GET | `/api/tasks/stats` | Get the authenticated user's task statistics |
+| POST | `/api/tasks` | Create a task for the authenticated user |
+| GET | `/api/tasks/:id` | Get an owned task |
+| PUT | `/api/tasks/:id` | Update an owned task |
+| PUT | `/api/tasks/:id/toggle` | Toggle an owned task's completion |
+| DELETE | `/api/tasks/:id` | Delete an owned task |
 
-### User Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/users/profile` | Get user profile |
-| PUT | `/api/users/profile` | Update user profile |
+All task endpoints require `Authorization: Bearer <Clerk session token>`. Ownership is resolved server-side; client-supplied user IDs are ignored.
 
 ---
 
@@ -250,8 +254,8 @@ This will run the seed script and create sample users and tasks.
 
 ## 🔒 Security Features
 
-- **JWT Authentication**: Secure token-based authentication
-- **Password Hashing**: Bcryptjs for secure password storage
+- **Clerk Authentication**: Clerk-signed sessions verified on the Express API
+- **Task Ownership**: Every read, update, and delete is scoped to the server-resolved MongoDB user
 - **Helmet**: Security headers to protect against common vulnerabilities
 - **Rate Limiting**: Prevents brute force attacks
 - **CORS**: Controlled cross-origin requests
@@ -261,7 +265,7 @@ This will run the seed script and create sample users and tasks.
 
 ## 🧪 Testing
 
-Run tests using:
+Run backend tests using:
 
 ```bash
 cd backend
@@ -307,4 +311,3 @@ npm test
 ---
 
 **Happy Task Managing! 🎉**
-

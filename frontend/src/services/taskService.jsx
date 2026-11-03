@@ -1,19 +1,19 @@
 import { apiService } from './api';
 class TaskService {
-  async getTasks() {
-    return await apiService.get('/api/tasks');
+  async getTasks(token) {
+    return await apiService.get('/api/tasks', token);
   }
-  async createTask(taskData) {
-    return await apiService.post('/api/tasks', taskData);
+  async createTask(taskData, token) {
+    return await apiService.post('/api/tasks', taskData, token);
   }
-  async updateTask(taskId, taskData) {
-    return await apiService.put(`/api/tasks/${taskId}`, taskData);
+  async updateTask(taskId, taskData, token) {
+    return await apiService.put(`/api/tasks/${taskId}`, taskData, token);
   }
-  async deleteTask(taskId) {
-    return await apiService.delete(`/api/tasks/${taskId}`);
+  async deleteTask(taskId, token) {
+    return await apiService.delete(`/api/tasks/${taskId}`, token);
   }
-  async toggleTaskComplete(taskId) {
-    return await apiService.put(`/api/tasks/${taskId}/toggle`);
+  async toggleTaskComplete(taskId, token) {
+    return await apiService.put(`/api/tasks/${taskId}/toggle`, undefined, token);
   }
 }
 

@@ -1,40 +1,95 @@
-const jwt = require("jsonwebtoken");
+const { clerkClient, getAuth } = require("@clerk/express");
 const User = require("../models/User");
 
-const authenticate=async(req,res,next)=>{
-    try {
-    const token = req.header("Authorization")?.replace("Bearer ", "");
-    console.log('token:', token)
+const getOrCreateClerkUser = async (
+  clerkUserId,
+  fetchClerkUser = (id) => clerkClient.users.getUser(id),
+) => {
+  const linkedUser = await User.findOne({ clerkId: clerkUserId });
+  if (linkedUser) return linkedUser;
 
-    if (!token) {
-      return res
-        .status(401)
-        .json({ message: "Access denied. No token provided." });
+  const clerkUser = await fetchClerkUser(clerkUserId);
+  const primaryEmail = clerkUser.emailAddresses.find(
+    ({ id }) => id === clerkUser.primaryEmailAddressId,
+  );
+
+  if (
+    !primaryEmail ||
+    primaryEmail.verification?.status !== "verified"
+  ) {
+    const error = new Error("A verified primary email address is required.");
+    error.publicStatusCode = 403;
+    throw error;
+  }
+
+  const email = primaryEmail.emailAddress.trim().toLowerCase();
+  const name = (
+    [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(" ").trim() ||
+    email.split("@")[0]
+  ).slice(0, 50);
+  const existingUser = await User.findOne({ email });
+
+  if (existingUser) {
+    if (existingUser.clerkId && existingUser.clerkId !== clerkUserId) {
+      const error = new Error("This email is already linked to another account.");
+      error.publicStatusCode = 409;
+      throw error;
+    }
+    if (!existingUser.isActive) {
+      const error = new Error("This account is deactivated.");
+      error.publicStatusCode = 403;
+      throw error;
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    console.log('decoded:', decoded)
-    const user = await User.findById(decoded.id);
-    console.log('user:', user)
+    existingUser.clerkId = clerkUserId;
+    existingUser.name = name;
+    existingUser.avatar = clerkUser.imageUrl || existingUser.avatar;
+    existingUser.lastLogin = new Date();
+    return existingUser.save();
+  }
+
+  return User.create({
+    clerkId: clerkUserId,
+    name,
+    email,
+    avatar: clerkUser.imageUrl || null,
+    lastLogin: new Date(),
+  });
+};
+
+const authenticate = async (req, res, next) => {
+  const { isAuthenticated, userId } = getAuth(req);
+
+  if (!isAuthenticated || !userId) {
+    return res.status(401).json({ message: "Authentication required." });
+  }
+
+  try {
+    let user;
+    try {
+      user = await getOrCreateClerkUser(userId);
+    } catch (error) {
+      if (error.code !== 11000) throw error;
+      user = await User.findOne({ clerkId: userId });
+      if (!user) throw error;
+    }
 
     if (!user || !user.isActive) {
-      return res
-        .status(401)
-        .json({ message: "Invalid token or user inactive." });
+      return res.status(403).json({ message: "This account is deactivated." });
     }
 
     req.user = user;
     next();
   } catch (error) {
-    if (error.name === "JsonWebTokenError") {
-      return res.status(401).json({ message: "Invalid token." });
-    }
-    if (error.name === "TokenExpiredError") {
-      return res.status(401).json({ message: "Token expired." });
-    }
-    res.status(500).json({ message: "Server error during authentication." });
+    console.error("Clerk authentication error:", error);
+    const statusCode = error.publicStatusCode || 503;
+    res.status(statusCode).json({
+      message:
+        error.publicStatusCode
+          ? error.message
+          : "Unable to verify your account.",
+    });
   }
-}
+};
 
-
-module.exports={authenticate}
+module.exports = { authenticate, getOrCreateClerkUser };

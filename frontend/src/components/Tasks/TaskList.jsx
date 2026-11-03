@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../../contexts/AuthContext";
+import { Link } from "react-router-dom";
+import { UserButton } from "@clerk/react";
+import { useAuth } from "../../contexts/useAuth";
 import { taskService } from "../../services/taskService";
 import TaskForm from "./TaskForm";
 import TaskItem from "./TaskItem";
@@ -24,6 +25,11 @@ const localDateKey = (value = new Date()) => {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 };
 
+const formatError = (error, message) =>
+  error instanceof Error && error.message
+    ? `${message} (${error.message})`
+    : message;
+
 function TaskList() {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -35,18 +41,21 @@ function TaskList() {
   const [sortBy, setSortBy] = useState("dueDate");
   const [menuOpen, setMenuOpen] = useState(false);
   const [toast, setToast] = useState("");
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  const { user, getToken } = useAuth();
 
   useEffect(() => {
     let active = true;
     const fetchTasks = async () => {
       try {
         setLoading(true);
-        const tasksData = await taskService.getTasks();
+        const token = await getToken();
+        if (!token) throw new Error("Your session has expired. Please sign in again.");
+        const tasksData = await taskService.getTasks(token);
         if (active) setTasks(tasksData);
-      } catch {
-        if (active) setError("We couldn't load your tasks. Please try again.");
+      } catch (error) {
+        if (active) {
+          setError(formatError(error, "We couldn't load your tasks. Please try again."));
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -55,7 +64,7 @@ function TaskList() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [getToken]);
 
   useEffect(() => {
     if (!toast) return undefined;
@@ -67,51 +76,59 @@ function TaskList() {
 
   const handleCreateTask = async (taskData) => {
     try {
-      const newTask = await taskService.createTask(taskData);
+      const token = await getToken();
+      if (!token) throw new Error("Your session has expired. Please sign in again.");
+      const newTask = await taskService.createTask(taskData, token);
       setTasks((current) => [...current, newTask]);
       setShowForm(false);
       setError("");
       notify("Task created");
-    } catch {
-      setError("Failed to create task. Please try again.");
+    } catch (error) {
+      setError(formatError(error, "Failed to create task. Please try again."));
     }
   };
 
   const handleUpdateTask = async (taskId, taskData) => {
     try {
-      const updatedTask = await taskService.updateTask(taskId, taskData);
+      const token = await getToken();
+      if (!token) throw new Error("Your session has expired. Please sign in again.");
+      const updatedTask = await taskService.updateTask(taskId, taskData, token);
       setTasks((current) =>
         current.map((task) => (task._id || task.id) === taskId ? updatedTask : task)
       );
       setEditingTask(null);
       setError("");
       notify("Task updated");
-    } catch {
-      setError("Failed to update task. Please try again.");
+    } catch (error) {
+      setError(formatError(error, "Failed to update task. Please try again."));
     }
   };
 
   const handleDeleteTask = async (taskId) => {
     try {
-      await taskService.deleteTask(taskId);
+      const token = await getToken();
+      if (!token) throw new Error("Your session has expired. Please sign in again.");
+      await taskService.deleteTask(taskId, token);
       setTasks((current) => current.filter((task) => (task._id || task.id) !== taskId));
       setError("");
       notify("Task deleted");
-    } catch {
-      setError("Failed to delete task. Please try again.");
+    } catch (error) {
+      setError(formatError(error, "Failed to delete task. Please try again."));
     }
   };
 
   const handleToggleComplete = async (taskId) => {
     try {
-      const updatedTask = await taskService.toggleTaskComplete(taskId);
+      const token = await getToken();
+      if (!token) throw new Error("Your session has expired. Please sign in again.");
+      const updatedTask = await taskService.toggleTaskComplete(taskId, token);
       setTasks((current) =>
         current.map((task) => (task._id || task.id) === taskId ? updatedTask : task)
       );
       setError("");
       notify(updatedTask.status === TASK_STATUS.COMPLETED ? "Nice work — task completed" : "Task reopened");
-    } catch {
-      setError("Failed to update task status. Please try again.");
+    } catch (error) {
+      setError(formatError(error, "Failed to update task status. Please try again."));
     }
   };
 
@@ -150,11 +167,6 @@ function TaskList() {
     .slice(0, 4);
   const firstName = user?.name?.trim().split(/\s+/)[0] || "there";
 
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
-  };
-
   if (loading) return <div className="dashboard-loading"><LoadingSpinner /></div>;
 
   return (
@@ -180,13 +192,25 @@ function TaskList() {
         </nav>
         <div className="sidebar-bottom">
           <div className="sidebar-profile">
-            <div className="profile-avatar">{firstName.charAt(0).toUpperCase()}</div>
+            <UserButton
+              appearance={{
+                variables: {
+                  colorPrimary: "#e6a45b",
+                  colorBackground: "#141414",
+                  colorText: "#f5f5f5",
+                  colorTextSecondary: "#99958f",
+                  borderRadius: "10px",
+                },
+                elements: {
+                  userButtonPopoverCard: "taskora-profile-popover",
+                },
+              }}
+            />
             <div className="profile-copy">
               <strong>{user?.name || "Your account"}</strong>
-              <span>Personal workspace</span>
+              <span>{user?.email || "Personal workspace"}</span>
             </div>
           </div>
-          <button className="sidebar-logout" onClick={handleLogout}>↗ <span>Log out</span></button>
         </div>
       </aside>
 

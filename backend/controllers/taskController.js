@@ -70,8 +70,16 @@ exports.updateTask = async (req, res) => {
       return res.status(404).json({ message: "Task not found" });
     }
 
-    // Update task fields
-    Object.keys(req.body).forEach((key) => {
+    const editableFields = [
+      "title",
+      "description",
+      "status",
+      "priority",
+      "dueDate",
+      "tags",
+      "attachments",
+    ];
+    editableFields.filter((key) => Object.hasOwn(req.body, key)).forEach((key) => {
       task[key] = req.body[key];
     });
 
@@ -112,7 +120,7 @@ exports.toggleTask = async (req, res) => {
 };
 exports.deleteTask = async (req, res) => {
     try {
-    const task = await Task.findOne({
+    const task = await Task.findOneAndDelete({
       _id: req.params.id,
       user: req.user._id,
     });
@@ -121,7 +129,6 @@ exports.deleteTask = async (req, res) => {
       return res.status(404).json({ message: "Task not found" });
     }
 
-    await Task.findByIdAndDelete(req.params.id);
     res.json({ message: "Task deleted successfully" });
   } catch (error) {
     console.error("Delete task error:", error);

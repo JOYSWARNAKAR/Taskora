@@ -1,21 +1,18 @@
 import React from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "../../contexts/AuthContext";
+import { Link, useLocation } from "react-router-dom";
+import { UserButton } from "@clerk/react";
+import { useAuth } from "../../contexts/useAuth";
 import "./Layout.css";
 
 const Header = () => {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  const { user } = useAuth();
   const location = useLocation();
   const firstName = user?.name?.split(" ")[0] || "User";
-  const isTasksPage = location.pathname === "/tasks";
+  const isTasksPage = location.pathname.startsWith("/tasks");
+  const isAuthPage = location.pathname.startsWith("/login") ||
+    location.pathname.startsWith("/register");
 
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
-  };
-
-  if (isTasksPage) return null;
+  if (isTasksPage || isAuthPage) return null;
 
   return (
     <header className="header">
@@ -27,14 +24,21 @@ const Header = () => {
           {user ? (
             <div className="nav-user">
               <span className="welcome-text">Welcome, {firstName}</span>
-              {!isTasksPage && (
-                <Link to="/tasks" className="nav-link">
-                  Tasks
-                </Link>
-              )}
-              <button className="btn btn-secondary" onClick={handleLogout}>
-                Logout
-              </button>
+              <Link to="/tasks" className="nav-link">Tasks</Link>
+              <UserButton
+                appearance={{
+                  variables: {
+                    colorPrimary: "#e6a45b",
+                    colorBackground: "#141414",
+                    colorText: "#f5f5f5",
+                    colorTextSecondary: "#99958f",
+                    borderRadius: "10px",
+                  },
+                  elements: {
+                    userButtonPopoverCard: "taskora-profile-popover",
+                  },
+                }}
+              />
             </div>
           ) : (
             <div className="nav-auth">
