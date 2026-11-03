@@ -1,147 +1,111 @@
 .docs {
+  min-height: calc(100vh - 144px);
   display: flex;
   justify-content: center;
-  align-items: center;
-  width: 100%;
-  min-height: calc(100vh - 140px);
-  padding: 2.5rem 1.5rem 3.5rem;
+  padding: 58px 24px;
 }
 
 .docs-inner {
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
+  width: min(100%, 760px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
 .docs-header {
-  text-align: left;
-  margin-bottom: 2.5rem;
   width: 100%;
-}
-
-.docs-badge {
-  display: inline-block;
-  padding: 0.35rem 0.85rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #007bff;
-  background-color: rgba(0, 123, 255, 0.08);
-  border-radius: 999px;
+  margin-bottom: 30px;
 }
 
 .docs-header h1 {
-  margin: 1rem 0 0.75rem;
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
-  font-weight: 700;
-  color: #1a1a2e;
-  letter-spacing: -0.02em;
+  margin: 0 0 9px;
+  color: var(--text);
+  font-size: clamp(29px, 5vw, 39px);
+  font-weight: 600;
+  letter-spacing: -0.06em;
 }
 
 .docs-header p {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: #5a6270;
   max-width: 560px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
 }
 
 .docs-sections {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
   width: 100%;
+  display: grid;
+  gap: 10px;
 }
 
 .docs-section {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 1.25rem;
   width: 100%;
-  padding: 1.75rem 2rem;
-  background: #fff;
-  border: 1px solid #e9ecef;
-  border-radius: 14px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-  text-align: left;
-  transition: box-shadow 0.2s;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 19px;
+  border: 1px solid var(--border-soft);
+  border-radius: 11px;
+  background: var(--surface);
+  transition: border-color 180ms ease, transform 180ms ease;
 }
 
 .docs-section:hover {
-  box-shadow: 0 8px 28px rgba(0, 123, 255, 0.1);
+  border-color: #3a342d;
+  transform: translateY(-1px);
 }
 
 .docs-section-number {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(230, 164, 91, 0.2);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
   font-weight: 700;
-  color: #007bff;
-  background-color: rgba(0, 123, 255, 0.1);
-  border-radius: 50%;
 }
 
-.docs-section-content {
-  flex: 1;
-  min-width: 0;
-}
+.docs-section-content { flex: 1; min-width: 0; }
 
 .docs-section-content h2 {
-  margin: 0 0 0.85rem;
-  font-size: 1.15rem;
+  margin: 3px 0 9px;
+  color: #e8e5df;
+  font-size: 14px;
   font-weight: 600;
-  color: #1a1a2e;
 }
 
 .docs-section-content ol {
   margin: 0;
-  padding-left: 1.25rem;
-  color: #5a6270;
-  line-height: 1.75;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.85;
 }
 
-.docs-section-content li + li {
-  margin-top: 0.5rem;
-}
+.docs-section-content li + li { margin-top: 3px; }
 
 .docs-footer {
-  margin-top: 2.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid #e9ecef;
-  text-align: left;
   width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-soft);
 }
 
 .docs-footer p {
-  margin-bottom: 1rem;
-  color: #5a6270;
-  font-size: 1rem;
+  color: var(--muted);
+  font-size: 12px;
 }
 
-.docs-footer .btn-primary {
-  padding: 0.75rem 1.75rem;
-  border-radius: 8px;
-  font-weight: 600;
-}
-
-@media (max-width: 768px) {
-  .docs {
-    align-items: flex-start;
-    min-height: auto;
-    padding: 1.5rem 0.75rem 2.5rem;
-  }
-
-  .docs-section {
-    flex-direction: column;
-    gap: 0.85rem;
-    padding: 1.5rem 1.25rem;
-  }
+@media (max-width: 560px) {
+  .docs { min-height: auto; padding: 40px 18px; }
+  .docs-section { gap: 12px; padding: 15px; }
+  .docs-footer { align-items: flex-start; flex-direction: column; }
 }

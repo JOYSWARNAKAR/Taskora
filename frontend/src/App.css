@@ -4,16 +4,6 @@
   box-sizing: border-box;
 }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: #f5f5f5;
-  color: #333;
-}
-
 .App {
   min-height: 100vh;
   display: flex;
@@ -22,78 +12,77 @@ body {
 
 .main-content {
   flex: 1;
-  padding: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
   width: 100%;
 }
 
 .container {
-  max-width: 800px;
+  width: min(100% - 40px, 1120px);
   margin: 0 auto;
-  padding: 20px;
 }
 
 .btn {
-  padding: 10px 20px;
-  border: none;
-  border-radius: 4px;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
-  font-size: 16px;
-  transition: background-color 0.2s;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease, color 180ms ease;
 }
 
-button.btn {
-  font-family: inherit;
-  border: none;
+.btn:hover {
+  border-color: #51483d;
+  background: var(--card-hover);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .btn-primary {
-  background-color: #007bff;
-  color: white;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #20170e;
 }
 
-button.btn-primary:hover {
-  background-color: #0056b3;
-  border-color: transparent;
-}
-
-a.btn {
-  text-decoration: none;
-  display: inline-block;
-}
-
-a.btn-primary,
-a.btn-primary:hover {
-  color: white;
+.btn-primary:hover {
+  border-color: #efb978;
+  background: #efb978;
 }
 
 .btn-secondary {
-  background-color: #6c757d;
-  color: white;
-}
-
-button.btn-secondary:hover {
-  background-color: #5a6268;
-  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
 }
 
 .btn-danger {
-  background-color: #dc3545;
-  color: white;
-}
-
-button.btn-danger:hover {
-  background-color: #c82333;
-  border-color: transparent;
+  border-color: rgba(226, 126, 115, 0.24);
+  background: transparent;
+  color: var(--danger);
 }
 
 .btn-success {
-  background-color: #28a745;
-  color: white;
+  background: var(--accent);
+  color: #20170e;
 }
 
-button.btn-success:hover {
-  background-color: #218838;
-  border-color: transparent;
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 32px, 1120px);
+  }
 }

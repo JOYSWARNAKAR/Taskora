@@ -4,24 +4,24 @@ import "./Tasks.css";
 
 function TaskForm({ task, onSubmit, onCancel }) {
   const [formData, setFormData] = useState({
-    title: "",
-    description: "",
-    priority: TASK_PRIORITY.MEDIUM,
-    status: TASK_STATUS.PENDING,
-    dueDate: "",
+    title: task?.title || "",
+    description: task?.description || "",
+    priority: task?.priority || TASK_PRIORITY.MEDIUM,
+    status: task?.status || TASK_STATUS.PENDING,
+    dueDate: task?.dueDate ? task.dueDate.split("T")[0] : "",
   });
 
   useEffect(() => {
-    if (task) {
-      setFormData({
-        title: task.title || "",
-        description: task.description || "",
-        priority: task.priority || TASK_PRIORITY.MEDIUM,
-        status: task.status || TASK_STATUS.PENDING,
-        dueDate: task.dueDate ? task.dueDate.split("T")[0] : "",
-      });
-    }
-  }, [task]);
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") onCancel();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    document.body.classList.add("modal-open");
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.classList.remove("modal-open");
+    };
+  }, [onCancel]);
 
   const handleChange = (e) => {
     setFormData({
@@ -36,38 +36,53 @@ function TaskForm({ task, onSubmit, onCancel }) {
   };
 
   return (
-    <div className="task-form-overlay">
-      <div className="task-form">
-        <h3>{task ? "Edit Task" : "Create New Task"}</h3>
+    <div
+      className="task-form-overlay"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onCancel();
+      }}
+    >
+      <div className="task-form" role="dialog" aria-modal="true" aria-labelledby="task-form-title">
+        <div className="task-form-heading">
+          <div>
+            <h3 id="task-form-title">{task ? "Edit task" : "Create a task"}</h3>
+            <p className="task-form-subtitle">Add the details and keep your next step clear.</p>
+          </div>
+          <button type="button" className="task-form-close" onClick={onCancel} aria-label="Close dialog">×</button>
+        </div>
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label htmlFor="title">Title *</label>
+            <label htmlFor="task-title">Title *</label>
             <input
               type="text"
-              id="title"
+              id="task-title"
               name="title"
               value={formData.title}
               onChange={handleChange}
+              placeholder="What needs to get done?"
               required
+              maxLength={100}
+              autoFocus
             />
           </div>
 
           <div className="form-group">
-            <label htmlFor="description">Description</label>
+            <label htmlFor="task-description">Description</label>
             <textarea
-              id="description"
+              id="task-description"
               name="description"
               value={formData.description}
               onChange={handleChange}
-              rows="3"
+              rows={3}
+              placeholder="Add a few helpful details..."
             />
           </div>
 
           <div className="form-row">
             <div className="form-group">
-              <label htmlFor="priority">Priority</label>
+              <label htmlFor="task-priority">Priority</label>
               <select
-                id="priority"
+                id="task-priority"
                 name="priority"
                 value={formData.priority}
                 onChange={handleChange}
@@ -79,9 +94,9 @@ function TaskForm({ task, onSubmit, onCancel }) {
             </div>
 
             <div className="form-group">
-              <label htmlFor="status">Status</label>
+              <label htmlFor="task-status">Status</label>
               <select
-                id="status"
+                id="task-status"
                 name="status"
                 value={formData.status}
                 onChange={handleChange}
@@ -94,10 +109,10 @@ function TaskForm({ task, onSubmit, onCancel }) {
           </div>
 
           <div className="form-group">
-            <label htmlFor="dueDate">Due Date</label>
+            <label htmlFor="task-due-date">Due date</label>
             <input
               type="date"
-              id="dueDate"
+              id="task-due-date"
               name="dueDate"
               value={formData.dueDate}
               onChange={handleChange}
@@ -105,15 +120,11 @@ function TaskForm({ task, onSubmit, onCancel }) {
           </div>
 
           <div className="form-actions">
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={onCancel}
-            >
+            <button type="button" className="btn btn-secondary" onClick={onCancel}>
               Cancel
             </button>
             <button type="submit" className="btn btn-primary">
-              {task ? "Update" : "Create"} Task
+              {task ? "Save changes" : "Create task"}
             </button>
           </div>
         </form>
@@ -123,5 +134,4 @@ function TaskForm({ task, onSubmit, onCancel }) {
 }
 
 export default TaskForm;
-
 

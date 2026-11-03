@@ -1,130 +1,117 @@
 .home {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: calc(100vh - 140px);
-  padding: 2rem 0;
+  min-height: calc(100vh - 144px);
+  display: grid;
+  place-items: center;
+  padding: 64px 24px;
 }
 
 .home-hero {
+  width: min(100%, 1060px);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  gap: 3rem;
-  width: 100%;
-  max-width: 960px;
+  gap: clamp(42px, 8vw, 100px);
 }
 
 .home-content {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  align-items: flex-start;
+  gap: 20px;
+  animation: home-rise 400ms ease both;
 }
 
 .home-badge {
-  display: inline-block;
-  width: fit-content;
-  padding: 0.35rem 0.85rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: #007bff;
-  background-color: rgba(0, 123, 255, 0.08);
-  border-radius: 999px;
+}
+
+.home-badge::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
 }
 
 .home-content h1 {
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.2;
-  color: #1a1a2e;
-  letter-spacing: -0.02em;
+  max-width: 570px;
+  color: var(--text);
+  font-size: clamp(42px, 6vw, 66px);
+  font-weight: 600;
+  letter-spacing: -0.075em;
+  line-height: 1.08;
 }
 
 .home-content p {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: #5a6270;
-  max-width: 420px;
+  max-width: 430px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
 }
 
 .home-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
+  gap: 10px;
+  margin-top: 6px;
 }
 
-.home-actions .btn-primary {
-  padding: 0.75rem 1.75rem;
-  border-radius: 8px;
-  font-weight: 600;
+.home-actions .btn {
+  min-height: 46px;
+  padding: 0 20px;
 }
 
 .btn-outline {
-  padding: 0.75rem 1.75rem;
-  border-radius: 20px;
-  font-weight: 600;
-  font-size: 16px;
-  background: #fff;
-  color: #555;
-  /* border: 1px solid black; */
-  outline: 1px solid rgb(11, 10, 10);
-  cursor: pointer;
-  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
   text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease;
 }
 
 .btn-outline:hover {
-  border-color: #007bff;
-  color: #007bff;
-  background-color: rgba(0, 123, 255, 0.04);
+  border-color: #51483d;
+  background: var(--surface);
 }
 
 .home-visual {
   display: flex;
   justify-content: center;
   align-items: center;
+  animation: home-rise 500ms 80ms ease both;
 }
 
 .home-image {
   width: 100%;
-  max-width: 420px;
+  max-width: 430px;
   height: auto;
+  border: 1px solid #302d28;
   border-radius: 16px;
-  box-shadow: 0 20px 60px rgba(0, 123, 255, 0.12);
+  background: var(--surface);
+  filter: grayscale(0.9) brightness(0.62) contrast(0.9);
 }
 
-@media (max-width: 768px) {
-  .home {
-    min-height: auto;
-    padding: 1.5rem 0 2.5rem;
-  }
+@keyframes home-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-  .home-hero {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    text-align: center;
-  }
-
-  .home-content {
-    align-items: center;
-  }
-
-  .home-content p {
-    max-width: none;
-  }
-
-  .home-actions {
-    justify-content: center;
-  }
-
-  .home-visual {
-    order: -1;
-  }
-
-  .home-image {
-    max-width: 320px;
-  }
+@media (max-width: 760px) {
+  .home { min-height: auto; padding: 48px 20px 58px; }
+  .home-hero { grid-template-columns: 1fr; gap: 32px; text-align: center; }
+  .home-content { align-items: center; }
+  .home-content h1 { max-width: 560px; font-size: clamp(38px, 10vw, 54px); }
+  .home-content p { max-width: 480px; font-size: 13px; }
+  .home-visual { order: 2; }
+  .home-image { max-width: 370px; }
 }

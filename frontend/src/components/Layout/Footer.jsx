@@ -1,7 +1,12 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import './Layout.css';
 
 function Footer() {
+  const location = useLocation();
+
+  if (location.pathname === '/tasks') return null;
+
   return (
     <footer className="footer">
       <div className="footer-content">

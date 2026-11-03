@@ -14,6 +14,9 @@ const Header = () => {
     logout();
     navigate("/login");
   };
+
+  if (isTasksPage) return null;
+
   return (
     <header className="header">
       <div className="header-content">

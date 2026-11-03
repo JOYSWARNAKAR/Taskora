@@ -13,11 +13,12 @@ import Login from "./components/Auth/Login";
 import Register from "./components/Auth/Register";
 import TaskList from "./components/Tasks/TaskList";
 import Docs from "./components/Docs/Docs";
+import LoadingSpinner from "./components/Common/LoadingSpinner";
 import "./App.css";
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
 
-  if (loading) return <div>Loading...</div>;
+  if (loading) return <LoadingSpinner />;
   return user ? children : <Navigate to="/login" />;
 }
 
@@ -52,4 +53,3 @@ function App() {
 }
 
 export default App;
-
