@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { loadEnv } from 'vite'
+import { normalizeApiBaseUrl } from './src/utils/apiUrl.js'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, ".", "")
@@ -10,7 +11,7 @@ export default defineConfig(({ mode }) => {
     server: {
       proxy: {
         "/api": {
-          target: env.VITE_API_URL || "http://localhost:5000",
+          target: normalizeApiBaseUrl(env.VITE_API_URL || "http://localhost:5000"),
           changeOrigin: true,
         },
       },

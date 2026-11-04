@@ -117,7 +117,7 @@ VITE_TERMS_URL=https://taskora.joyswarnakar.co.in/terms
 VITE_PRIVACY_URL=https://taskora.joyswarnakar.co.in/privacy
 ```
 
-`VITE_API_URL` is used by the Vite development proxy and production frontend. Use your deployed API URL for production. The publishable key is intended for browser use; never put the Clerk secret key in a `VITE_` variable.
+`VITE_API_URL` is the backend origin used by the Vite development proxy and production frontend (for example, `https://api.example.com`). Do not append `/api`; frontend endpoints already include that path, and the app strips a trailing `/api` if one is supplied accidentally. The publishable key is intended for browser use; never put the Clerk secret key in a `VITE_` variable.
 
 ### Clerk Dashboard
 
