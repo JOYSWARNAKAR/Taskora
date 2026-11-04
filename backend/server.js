@@ -48,10 +48,18 @@ connectDB();
 // Routes
 app.use("/api/tasks", clerkMiddleware(), authenticate, taskRoutes);
 
+// Root route
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Taskora API is running 🚀"
+  });
+});
+
 // Health check endpoint
 app.get("/api/health", (req, res) => {
   res.status(200).json({
-    status: "OK",
+    status: "healthy",
     timestamp: new Date().toISOString(),
     uptime: process.uptime(),
   });
