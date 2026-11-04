@@ -15,6 +15,21 @@ const { authenticate } = require("./middleware/auth");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// Clerk environment variables
+const clerkPublishableKey =
+  process.env.CLERK_PUBLISHABLE_KEY?.trim();
+
+const clerkSecretKeyLoaded =
+  Boolean(process.env.CLERK_SECRET_KEY?.trim());
+
+// Log only key status, never print actual keys
+console.log("Clerk environment check:", {
+  publishableKeyLoaded: Boolean(clerkPublishableKey),
+  secretKeyLoaded: clerkSecretKeyLoaded,
+});
+
+// Frontend URL configuration
 const frontendOrigins = (
   process.env.FRONTEND_URL || "https://taskora.joyswarnakar.co.in"
 )
@@ -45,8 +60,18 @@ app.use(express.urlencoded({ extended: true }));
 // Connect to MongoDB
 connectDB();
 
+// Clerk authentication and task routes
+app.use(
+  "/api/tasks",
+  clerkMiddleware({
+    publishableKey: clerkPublishableKey,
+  }),
+  authenticate,
+  taskRoutes
+);
+
 // Routes
-app.use("/api/tasks", clerkMiddleware(), authenticate, taskRoutes);
+// app.use("/api/tasks", clerkMiddleware(), authenticate, taskRoutes);
 
 // Root route
 app.get("/", (req, res) => {
