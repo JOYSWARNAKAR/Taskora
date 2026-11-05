@@ -8,7 +8,9 @@ function Home() {
       <div className="home-hero">
         <div className="home-content">
           <span className="home-badge">Simple &amp; focused</span>
-          <h1>Organize your work, one task at a time</h1>
+          <h1>
+            Organize your work, <span>one task at a time</span>
+          </h1>
           <p>
             Taskora helps you capture what matters, stay on track, and
             finish what you start — without the clutter.

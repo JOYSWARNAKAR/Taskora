@@ -203,6 +203,13 @@ function TaskList() {
                 },
                 elements: {
                   userButtonPopoverCard: "taskora-profile-popover",
+                  userButtonPopoverMain: "taskora-profile-main",
+                  userButtonPopoverActionButton: "taskora-profile-action",
+                  userButtonPopoverActionButtonText: "taskora-profile-action-text",
+                  userButtonPopoverActionButtonIcon: "taskora-profile-action-icon",
+                  userButtonPopoverFooter: "taskora-profile-footer",
+                  userPreviewMainIdentifier: "taskora-profile-primary",
+                  userPreviewSecondaryIdentifier: "taskora-profile-secondary",
                 },
               }}
             />

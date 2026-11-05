@@ -53,6 +53,32 @@
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
 }
 
+.taskora-profile-main,
+.taskora-profile-footer {
+  background: var(--surface);
+}
+
+.taskora-profile-primary,
+.taskora-profile-action-text {
+  color: var(--text);
+}
+
+.taskora-profile-secondary {
+  color: var(--muted);
+}
+
+.taskora-profile-action {
+  color: var(--text);
+}
+
+.taskora-profile-action:hover {
+  background: var(--card-hover);
+}
+
+.taskora-profile-action-icon {
+  color: var(--muted);
+}
+
 .footer {
   margin-top: auto;
   border-top: 1px solid var(--border-soft);

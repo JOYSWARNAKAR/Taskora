@@ -7,6 +7,7 @@
 
 .auth-form {
   width: min(100%, 430px);
+  min-width: 0;
   padding: 34px;
   border: 1px solid var(--border-soft);
   border-radius: 16px;
@@ -46,11 +47,14 @@
 
 .taskora-clerk-root {
   width: 100%;
+  min-width: 0;
   animation: auth-enter 220ms ease both;
 }
 
 .taskora-clerk-card {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -71,7 +75,13 @@
 
 .taskora-clerk-input {
   border: 1px solid #302e2a;
+  background: #1b1a18;
+  color: var(--text);
   transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.taskora-clerk-input::placeholder {
+  color: #918c84;
 }
 
 .taskora-clerk-input:focus {
@@ -91,6 +101,7 @@
 
 .taskora-clerk-social-button {
   border: 1px solid var(--border);
+  color: var(--text);
   transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
 }
 
@@ -119,6 +130,16 @@
   margin-top: 15px;
   text-align: center;
   font-size: 11px;
+}
+
+.taskora-clerk-footer-text,
+.taskora-clerk-footer {
+  color: var(--muted);
+}
+
+.taskora-clerk-footer a,
+.taskora-clerk-footer-text a {
+  color: var(--accent);
 }
 
 @keyframes auth-enter {
