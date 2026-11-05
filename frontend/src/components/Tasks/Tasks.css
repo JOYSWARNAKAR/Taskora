@@ -912,6 +912,11 @@ body.modal-open {
 .form-group select:focus,
 .form-group textarea:focus { border-color: #8d6942; outline: 0; }
 
+.form-group input[type="date"] {
+  color-scheme: dark;
+  cursor: pointer;
+}
+
 .form-group textarea { min-height: 86px; resize: vertical; }
 .form-group input::placeholder,
 .form-group textarea::placeholder { color: #77716a; }

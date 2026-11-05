@@ -120,6 +120,7 @@ function TaskForm({ task, onSubmit, onCancel }) {
               name="dueDate"
               value={formData.dueDate}
               onChange={handleChange}
+              onClick={(event) => event.currentTarget.showPicker?.()}
             />
           </div>
 
