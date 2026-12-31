@@ -18,9 +18,9 @@ const Header = () => {
   return (
     <header className={`header${isHomePage ? " header-landing" : ""}`}>
       <div className="header-content">
-        <Link to="/" className="logo" aria-label="Taskora home">
+        <span className="logo">
           taskora<span>.</span>
-        </Link>
+        </span>
         {isHomePage && (
           <button
             type="button"
