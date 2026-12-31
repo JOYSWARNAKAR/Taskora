@@ -151,9 +151,6 @@ function Home() {
               Keep your priorities close, find your next step, and let the rest
               wait. Make progress in a way that feels like yours.
             </p>
-            <Link to="/docs" className="about-link">
-              A quick introduction <span aria-hidden="true">↗</span>
-            </Link>
           </div>
           <div className="about-principles">
             <article className="principle">
@@ -219,7 +216,6 @@ function Home() {
               <Link to="/register" className="btn btn-primary home-primary">
                 Get started with Taskora <span aria-hidden="true">↗</span>
               </Link>
-              <Link to="/docs" className="contact-docs-link">Explore the guide</Link>
             </div>
           </div>
           <div className="contact-mark" aria-hidden="true">t.</div>

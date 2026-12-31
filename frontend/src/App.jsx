@@ -13,7 +13,6 @@ import Footer from "./components/Layout/Footer";
 import Login from "./components/Auth/Login";
 import Register from "./components/Auth/Register";
 import TaskList from "./components/Tasks/TaskList";
-import Docs from "./components/Docs/Docs";
 import LoadingSpinner from "./components/Common/LoadingSpinner";
 import { getSafeRedirectUrl } from "./utils/authRedirect";
 import "./App.css";
@@ -55,7 +54,6 @@ function App() {
         <main className="main-content">
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/docs" element={<Docs />} />
             <Route
               path="/login/*"
               element={
