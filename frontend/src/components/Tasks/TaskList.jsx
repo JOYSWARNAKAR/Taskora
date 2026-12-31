@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { Link } from "react-router-dom";
 import { UserButton } from "@clerk/react";
 import { useAuth } from "../../contexts/useAuth";
 import { taskService } from "../../services/taskService";
@@ -173,10 +172,10 @@ function TaskList() {
     <div className="dashboard-shell">
       {menuOpen && <button className="sidebar-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)} />}
       <aside className={`dashboard-sidebar ${menuOpen ? "is-open" : ""}`}>
-        <Link to="/" className="dashboard-brand" aria-label="Taskora home">
+        <div className="dashboard-brand">
           <span className="brand-mark">t</span>
           <span>taskora<span className="brand-period">.</span></span>
-        </Link>
+        </div>
         <div className="sidebar-label">WORKSPACE</div>
         <nav className="sidebar-nav" aria-label="Main navigation">
           <a className="sidebar-link active" href="#overview" onClick={() => setMenuOpen(false)}>
