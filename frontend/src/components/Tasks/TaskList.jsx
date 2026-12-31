@@ -182,9 +182,6 @@ function TaskList() {
           <a className="sidebar-link active" href="#overview" onClick={() => setMenuOpen(false)}>
             <span className="sidebar-icon">◫</span> Overview
           </a>
-          <Link className="sidebar-link" to="/docs" onClick={() => setMenuOpen(false)}>
-            <span className="sidebar-icon">⌘</span> Help &amp; guide
-          </Link>
         </nav>
         <div className="sidebar-bottom">
           <div className="sidebar-profile">
