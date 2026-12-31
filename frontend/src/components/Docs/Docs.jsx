@@ -14,7 +14,7 @@ const sections = [
   {
     title: "Creating a task",
     steps: [
-      "Open the Tasks page from the header after logging in.",
+      "Open My workspace from the header after logging in.",
       "Click Add New Task to open the task form.",
       "Enter a title (required), description, priority, status, and due date.",
       "Click Create Task to save it to your list.",

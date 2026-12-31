@@ -10,6 +10,7 @@ export function getSafeRedirectUrl(location) {
   try {
     const redirectUrl = new URL(requestedUrl, window.location.origin);
     if (redirectUrl.origin !== window.location.origin) return "/tasks";
+    if (redirectUrl.pathname === "/") return "/tasks";
     return `${redirectUrl.pathname}${redirectUrl.search}${redirectUrl.hash}`;
   } catch {
     return "/tasks";
